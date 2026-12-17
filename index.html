@@ -94,8 +94,8 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .prod img{aspect-ratio:16/10;margin-bottom:18px}
 .prod h3{font-size:clamp(22px,1.8vw,25px)}
 .blog img{aspect-ratio:2/3;margin-bottom:14px}
-.blog a{font:400 22px/1.2 "Instrument Serif",Georgia,serif;color:var(--ink);text-decoration:none;display:block;text-wrap:balance}
-.blog a:hover{color:var(--slate)}
+.blog a{text-decoration:none}
+
 .blog small{display:block;margin-top:6px;font-size:14px;color:var(--brown)}
 .posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,300px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 .posts figure{margin:0;scroll-snap-align:start}
@@ -133,6 +133,54 @@ footer a{color:var(--brown);text-decoration:none}
 .jump{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;padding:18px;background:var(--white);font-size:14.5px;border-bottom:1px solid var(--duck)}
 .jump a{text-decoration:none;color:var(--brown)}
 .jump a:hover{color:var(--slate)}
+
+/* clickable tiles */
+a.tile{display:block;color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-4px)}
+a.tile:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.ph{display:block;overflow:hidden;border-radius:4px;position:relative}
+.ph img{display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+a.tile:hover .ph img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}
+a.tile:hover .arr{transform:translateX(4px)}
+.go{display:inline-block;margin-top:10px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--gold);padding-bottom:2px}
+a.tile:hover .go{color:var(--brown)}
+.prod a.card{padding-bottom:30px}
+.prod a.card:hover{box-shadow:0 18px 40px -18px rgba(95,77,69,.35)}
+.prod .ph{margin-bottom:18px}.prod .ph img{margin:0}
+.prod a.card:hover .pill{background:var(--ink)}
+.blog .ph{margin-bottom:14px}.blog .ph img{margin:0}
+.blog a.tile b{display:block;font:400 22px/1.2 "Instrument Serif",Georgia,serif;color:var(--ink);text-wrap:balance;margin-top:4px}
+.blog a.tile:hover b{color:var(--slate)}
+.blog small{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.posts a.tile .ph img{margin:0}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(250,249,249,.94);color:var(--brown);font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
+a.tile:hover .badge,a.tile:focus-visible .badge{opacity:1;transform:none}
+.posts figcaption .go{display:table;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.chip{background:var(--white);border:1px solid var(--duck);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:400;color:var(--brown)}
+.chip:hover{background:var(--duck);border-color:var(--blue)}
+.inbox{background:var(--white);border-radius:6px;box-shadow:0 18px 40px -24px rgba(95,77,69,.3);overflow:hidden;margin-top:18px}
+.mail{display:grid;grid-template-columns:28px 1fr 52px;gap:18px;align-items:baseline;padding:16px 24px;border-bottom:1px solid var(--por);font-size:15px}
+.mail:last-child{border-bottom:0}
+.mail .from{color:var(--gold);font-size:15px}
+.mail .subj b{font-weight:500;color:var(--ink)}
+.mail .prev{color:#8a7d77}
+.mail .when{text-align:right;font-size:13px;color:var(--blue);font-weight:500}
+a.tile.mail{display:grid;background:var(--blush2)}
+.inbox-top{display:flex;align-items:center;gap:8px;padding:14px 24px;background:var(--duck);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.inbox-top i{width:10px;height:10px;border-radius:50%;background:var(--white);display:inline-block}
+.inbox-top span{margin-left:10px}
+a.mail:hover{transform:none;background:var(--blush)}
+a.mail .go{grid-column:2;margin-top:0}
+@media(max-width:700px){.mail{grid-template-columns:1fr auto;gap:4px 12px;padding:16px 18px}.mail .from{grid-column:1}.mail .when{grid-column:2;grid-row:1}.mail .subj{grid-column:1/-1}a.mail .go{grid-column:1/-1}}
+a:not(.tile):not(.pill):not(.chip){text-decoration-color:var(--gold);text-decoration-thickness:1px;transition:color .2s}
+a:not(.tile):not(.pill):not(.chip):hover{color:var(--brown);text-decoration-color:var(--brown)}
+.pill{transition:background .25s,transform .25s}.pill:hover{transform:translateY(-2px)}
+/* gentle reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}a.tile,.ph img,.arr{transition:none!important}}
 </style>
 </head>
 <body>
@@ -241,7 +289,7 @@ footer a{color:var(--brown);text-decoration:none}
 <div class="card duckc">
 <h3>The Notion Edit</h3>
 <p style="margin-top:16px">My monthly plain-English sift through Notion's releases, so my community and my whole email list hears what changed and what it means for their business, without the jargon. <b>It started in August</b> and every edition is a Notion page you can duplicate, with a prompt that helps your own Notion AI connect the updates to your projects 💡</p>
-<ul class="f" id="edits"></ul>
+<div class="chips" id="edits"></div>
 </div>
 <div>
 <div class="card"><p class="lbl">My own Notion newsroom</p><p style="margin:0">Behind The Notion Edit sits a Notion Updates database. A daily monitor is set up to check Notion's official release notes, Help Center and developer changelog for material changes. <b>Each month I check the records and sweep the official sources again</b> before they become the new edition <i>(so nothing important has to survive in my inbox)</i>.</p></div>
@@ -290,8 +338,8 @@ footer a{color:var(--brown);text-decoration:none}
 <div class="g4 blog" id="blogs"></div>
 <div class="card soft" style="margin-top:40px">
 <p class="lbl">Notion in my emails</p>
-<p>A selection of nine emails this year about Notion:</p>
-<div class="g2"><ul class="f" id="em1" style="margin:0"></ul><ul class="f" id="em2" style="margin:0"></ul></div>
+<p>A selection of nine emails I sent my list this year about Notion, the way they landed in my readers' inboxes:</p>
+<div class="inbox" id="inbox"></div>
 </div>
 <div style="margin-top:48px">
 <h3>On Instagram and LinkedIn</h3>
@@ -329,19 +377,20 @@ $('beta').innerHTML=["Database permissions","Notion AI new features","Automation
 const li=(t,d,u)=>`<li><b>${t}</b> (${d})${u?` · <a href="${u}">Slack</a>`:''}</li>`;
 $('req').innerHTML=[["Password-protected pages","January, for creators hosting courses in Notion"],["Year-at-a-glance calendar view","January",sl("C060QDT72A2","1767812857.223429")],["Shareable links to AI chats","March",sl("C04B744R04A","1773166186.179519")],["Let Notion AI set my reminders","June",sl("C060QDT72A2","1781427274.371599")],["Canva MCP + Custom MCP beta: the redirect URI","August, with an offer to help test",sl("C04B744R04A","1786270715.042779")],["Bulk-set database page covers","September",sl("C060QDT72A2","1790109576.397789")],["AI Meeting Notes that detect the language we're speaking","December",sl("C060QDT72A2","1796168776.986619")]].map(a=>li(...a)).join('');
 $('bugs').innerHTML=[["AI edits breaking nested callouts","March",sl("C04B744R04A","1773265823.707749")],["A cheaper model breaking page formatting","March, side by side with Opus",sl("C09LKD6E83V","1773304230.637729")],["The Agent asking for approval on every cross-database step","June, in a one-owner workspace, and four days later it stopped",sl("C08DLRP47Q9","1780646254.118329")],["Automations not firing on pages made by recurring templates","June",sl("C060QDT72A2","1781894792.416349")]].map(a=>li(...a)).join('');
-$('edits').innerHTML=[["July + August 2026","the-notion-circus-july-august-2026"],["September 2026","the-notion-edit-september-2026"],["October 2026","the-notion-edit-october-2026"],["November 2026","the-notion-edit-nov-2026"]].map(([t,s])=>`<li><a href="https://jakoliensok.notion.site/${s}">${t}</a></li>`).join('');
+$('edits').innerHTML=[["July + August 2026","the-notion-circus-july-august-2026"],["September 2026","the-notion-edit-september-2026"],["October 2026","the-notion-edit-october-2026"],["November 2026","the-notion-edit-nov-2026"]].map(([t,s])=>`<a class="chip tile" href="https://jakoliensok.notion.site/${s}">${t} <span class="arr">↗</span></a>`).join('');
 const m1=["A live Notion AI Agents demo and coaching call, with a starter framework for an AI instructions page and business overview (February)","<i>Meet Notion AI</i>, with my Ambassador link giving members a free month of the Business plan to try it","<i>Notion AI Limits, Credits + Privacy</i>","<i>Claude Loves Notion</i>, a 14-slide presentation about Claude and Notion working together, made and presented in Notion (March)","<i>The Claude + Notion Workshop</i>, with the recording and slides (June)"],m2=["<i>Track Subscriptions Without Missing a Renewal</i> and <i>Your Meeting Notes Hub</i> (May)","<i>The Dream Client Hub</i> lesson (June)","<i>Sweep ChatGPT into Your Biz Journal</i>, a workflow that brings the day's business thinking back into a Notion journal (August)","Live calls on Notion updates and Notion Workers (summer), connecting databases with relations (September) and Notion AI credits (October)"];
 $('mem1').innerHTML=m1.map(x=>`<li>${x}</li>`).join('');$('mem2').innerHTML=m2.map(x=>`<li>${x}</li>`).join('');
-$('prods').innerHTML=[["fff.jpg","The Focus &amp; Flow Framework","My Notion business system for squiggly-brained founders, with a public walkthrough on the page.","https://jakoliensok.com/focus-and-flow-framework/","See the Framework"],["dck.jpg","The Dream Client Kit","Three Notion hubs that take a founder from her first freebie to her signed client, all in Notion.","https://learn.jakoliensok.com/the-dream-client-kit","See the Kit"],["slk.jpg","The Soft Launch Sales Kit","Two Notion hubs for launching calmly: one home for every launch, and an email calendar with room for your numbers and what you learned.","https://learn.jakoliensok.com/the-soft-launch-sales-kit","See the Kit"]].map(([i,t,d,u,c])=>`<div class="card"><img src="img/${i}" alt="${t}"><h3>${t}</h3><p style="margin:12px 0 8px">${d}</p><a class="pill" href="${u}">${c}</a></div>`).join('');
-$('blogs').innerHTML=[["b1.webp","Notion Wasn't My Strategy. It Was My Intervention.","notion-wasnt-my-strategy-it-was-my-intervention","October"],["b2.webp","Weekly Planning for ADHD: The Four-Layer Rhythm I Use Instead of Daily Planning","four-layer-planning-rhythm-adhd","November"],["b3.webp","OMG, Maybe I'm Missing Something: How I Use AI to Decide What Deserves My Attention","use-ai-to-decide-what-deserves-attention","December"],["b4.webp","AI for Female Entrepreneurs: 7 Myths I Stopped Believing When I Went All In","ai-myths-female-entrepreneurs","December"]].map(([i,t,s,m])=>`<div><img src="img/${i}" alt=""><a href="https://jakoliensok.com/${s}/">${t}</a><small>${m}</small></div>`).join('');
-const e1=["<i>What if you never had to rebuild the same thing twice?</i> (February)","<i>The Week AI Fell in Love with Notion</i> (March)","<i>The AI internet is giving everyone whiplash</i> (July)","<i>Notion released WHAT while we melted into the sofa here in Europe? 🫠 (I made you a free Notion Edit)</i> (August)","<i>my dashboard had 100 priorities</i> (August)"],e2=["<i>Of course I built my cat a Notion database 🫣</i> (September)","<i>Luma, my Notion co-founder, found 199 things I forgot I built 👀</i> (September)","<i>Meet Daisy 🌼 (I built my own social media poster in Notion)</i> (November)","<i>Again and again and again 🔁 (and I'd already done it)</i> (December)"];
-$('em1').innerHTML=e1.map(x=>`<li>${x}</li>`).join('');$('em2').innerHTML=e2.map(x=>`<li>${x}</li>`).join('');
-$('posts').innerHTML=[["ig1.jpg","If Trello could have held my brain, an Instagram carousel (October)","https://www.instagram.com/p/DepfcKWHEY_/","See it on Instagram"],["ig2.jpg","A carousel on exactly how my Notion started back in 2020, one home at a time (October)"],["ig3.jpg","Notion wasn't the business. Notion was the intervention. (October)"],["ig4.jpg","My Notion Edit on Instagram, with a comment\u2011for\u2011the\u2011link opt\u2011in (August)"],["ig5.jpg","When I tell my AI, no, we can't, on LinkedIn (December)","https://www.linkedin.com/feed/update/urn:li:share:7533865732447797248","See it on LinkedIn"]].map(([i,c,u,l])=>`<figure><img src="img/${i}" alt=""><figcaption>${c}${u?`<br><a href="${u}">${l}</a>`:''}</figcaption></figure>`).join('');
+$('prods').innerHTML=[["fff.jpg","The Focus &amp; Flow Framework","My Notion business system for squiggly-brained founders, with a public walkthrough on the page.","https://jakoliensok.com/focus-and-flow-framework/","See the Framework"],["dck.jpg","The Dream Client Kit","Three Notion hubs that take a founder from her first freebie to her signed client, all in Notion.","https://learn.jakoliensok.com/the-dream-client-kit","See the Kit"],["slk.jpg","The Soft Launch Sales Kit","Two Notion hubs for launching calmly: one home for every launch, and an email calendar with room for your numbers and what you learned.","https://learn.jakoliensok.com/the-soft-launch-sales-kit","See the Kit"]].map(([i,t,d,u,c])=>`<a class="card tile" href="${u}"><span class="ph"><img src="img/${i}" alt="${t}"></span><h3>${t}</h3><p style="margin:12px 0 8px">${d}</p><span class="pill">${c} <span class="arr">→</span></span></a>`).join('');
+$('blogs').innerHTML=[["b1.webp","Notion Wasn't My Strategy. It Was My Intervention.","notion-wasnt-my-strategy-it-was-my-intervention","October"],["b2.webp","Weekly Planning for ADHD: The Four-Layer Rhythm I Use Instead of Daily Planning","four-layer-planning-rhythm-adhd","November"],["b3.webp","OMG, Maybe I'm Missing Something: How I Use AI to Decide What Deserves My Attention","use-ai-to-decide-what-deserves-attention","December"],["b4.webp","AI for Female Entrepreneurs: 7 Myths I Stopped Believing When I Went All In","ai-myths-female-entrepreneurs","December"]].map(([i,t,s,m])=>`<a class="tile" href="https://jakoliensok.com/${s}/"><span class="ph"><img src="img/${i}" alt=""></span><small>${m}</small><b>${t}</b><span class="go">Read the blog <span class="arr">→</span></span></a>`).join('');
+const mails=[["What if you never had to rebuild the same thing twice?","The systems that remember so you don't have to","Feb"],["The Week AI Fell in Love with Notion","","Mar"],["The AI internet is giving everyone whiplash","","Jul"],["Notion released WHAT while we melted into the sofa here in Europe? 🫠 (I made you a free Notion Edit)","I went through July + August’s updates so your heat-wave brain does not have to.","Aug"],["my dashboard had 100 priorities","Then I realised it was still asking my brain to make every decision.","Aug"],["Of course I built my cat a Notion database 🫣","He is okay-ish, and a third of my \"locked\" rules turned out to be guesses.","Sep"],["Luma, my Notion co-founder, found 199 things I forgot I built 👀","Sixteen months of business decisions were sitting there the whole time","Sep"],["Meet Daisy 🌼 (I built my own social media poster in Notion)","The planner I paid for didn't post, so I built my own.","Nov","https://view.flodesk.com/emails/6afee090775e312e8bb950de"],["Again and again and again 🔁 (and I'd already done it)","","Dec"]];
+$('inbox').innerHTML='<div class="inbox-top"><i></i><i></i><i></i><span>Inbox · Notion emails</span></div>'+mails.map(([t,p,m,u])=>{const inner=`<span class="from">✉</span><span class="subj"><b>${t}</b>${p?` <span class="prev">· ${p}</span>`:''}</span><span class="when">${m}</span>${u?'<span class="go">Read the email <span class="arr">→</span></span>':''}`;return u?`<a class="mail tile" href="${u}">${inner}</a>`:`<div class="mail">${inner}</div>`}).join('');
+$('posts').innerHTML=[["ig1.jpg","If Trello could have held my brain, an Instagram carousel (October)","https://www.instagram.com/p/DepfcKWHEY_/","See it on Instagram"],["ig2.jpg","A carousel on exactly how my Notion started back in 2020, one home at a time (October)","https://www.instagram.com/jakoliensok/","Find it on my Instagram"],["ig3.jpg","Notion wasn't the business. Notion was the intervention. (October)","https://www.instagram.com/jakoliensok/","Find it on my Instagram"],["ig4.jpg","My Notion Edit on Instagram, with a comment\u2011for\u2011the\u2011link opt\u2011in (August)","https://www.instagram.com/jakoliensok/","Find it on my Instagram"],["ig5.jpg","When I tell my AI, no, we can't, on LinkedIn (December)","https://www.linkedin.com/feed/update/urn:li:share:7533865732447797248","See it on LinkedIn"]].map(([i,c,u,l])=>`<figure><a class="tile" href="${u}"><span class="ph"><img src="img/${i}" alt=""><span class="badge">${l} ↗</span></span><figcaption>${c}<span class="go">${l} <span class="arr">→</span></span></figcaption></a></figure>`).join('');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.band .wrap>*,.pq .wrap').forEach(el=>{el.classList.add('rv');io.observe(el)})}
 const P=$('posts'),step=()=>P.querySelector('figure').offsetWidth+22;
 $('prev').addEventListener('click',()=>P.scrollBy({left:-step(),behavior:'smooth'}));
 $('next').addEventListener('click',()=>P.scrollBy({left:step(),behavior:'smooth'}));
 P.addEventListener('keydown',e=>{if(e.key==='ArrowRight')P.scrollBy({left:step()});if(e.key==='ArrowLeft')P.scrollBy({left:-step()})});
-document.querySelectorAll('p,li,h3,blockquote,figcaption,cite,.blog a,.layers .card').forEach(el=>{
+document.querySelectorAll('p,li,h3,blockquote,figcaption,cite,.blog b,.mail .subj,.layers .card').forEach(el=>{
 const wc=el.textContent.trim().split(/\s+/).length;if(wc<4)return;
 const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let n;while((n=w.nextNode()))ns.push(n);
 let left=wc<7?2:3,seen=false;
