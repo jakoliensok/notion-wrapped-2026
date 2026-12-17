@@ -71,7 +71,8 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .layers{margin:26px 0}
 .layers .card{margin-bottom:14px;padding:20px 24px;border-left:0}
 .layers .card b{display:block;font:400 24px/1.2 "Instrument Serif",Georgia,serif;margin-bottom:4px}
-@media(max-width:860px){.luma{grid-template-columns:1fr}.shot{position:static;max-width:460px}}
+.luma.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.luma,.luma.even{grid-template-columns:1fr}.shot{position:static;max-width:460px}}
 .soft{background:var(--blush2)}
 .duckc{background:var(--duck)}
 
@@ -113,6 +114,16 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .q cite b{color:var(--brown)}
 .qbig{grid-column:1/-1}
 
+.pq{background:var(--duck);padding:clamp(48px,6vw,88px) max(5vw,18px);text-align:center}
+.pq.blush{background:var(--blush2)}
+.pq .wrap{max-width:1040px}
+.pq .lbl::before{content:"✦  ";color:var(--gold)}
+.pq .wrap::before{content:"“";display:block;font:400 96px/0.6 "Instrument Serif",Georgia,serif;color:var(--gold);margin-bottom:18px}
+.pq blockquote{margin:0 auto 20px;max-width:900px;font:400 clamp(24px,2.6vw,34px)/1.3 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.pq .g2 blockquote{font-size:clamp(21px,2vw,26px)}
+.pq figure{margin:0}
+.pq cite{font-style:normal;font-size:15px}
+.pq cite b{color:var(--brown)}
 .close{background:var(--blush2);text-align:center}
 .close h2{margin-bottom:22px}
 .close p{max-width:640px;margin-left:auto;margin-right:auto}
@@ -129,15 +140,15 @@ footer a{color:var(--brown);text-decoration:none}
 <header class="hero">
 <div class="wrap">
 <div class="box">
-<p class="tag">Notion Ambassador · Year in review</p>
+<p class="tag">Notion Official Ambassador · Year in review</p>
 <h1>My 2026<br>Notion <em>Wrapped</em></h1>
-<p class="i"><b>Hi Notion team 🩵</b> You gave me three links on the renewal form and I had a whole year to show you, so I did the most Ambassador thing I could think of and built you a whole page <i>(in Notion first, and then this one, because I wanted it gorgeous 🤭)</i>.</p>
+<p class="i"><b>Hi Notion team 🩵</b> You gave me three links on the renewal form and I had a whole year to show you, so I did the most Ambassador thing I could think of and built you a whole page. Every number and quote on it comes straight from my Notion, where my whole business lives 🤭</p>
 </div>
 </div>
 </header>
 
 <nav class="jump" aria-label="Sections">
-<a href="#glance">At a glance</a><a href="#luma">Luma</a><a href="#months">Month by month</a><a href="#back">Back to Notion</a><a href="#teaching">Teaching</a><a href="#building">Building</a><a href="#writing">Writing</a><a href="#words">In their words</a>
+<a href="#glance">At a glance</a><a href="#luma">Luma</a><a href="#months">Month by month</a><a href="#back">Back to Notion</a><a href="#teaching">Teaching</a><a href="#building">Building</a><a href="#writing">Writing</a>
 </nav>
 
 <section class="band">
@@ -151,6 +162,8 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </div>
 </section>
+
+<aside class="pq blush"><div class="wrap"><p class="lbl">What my female founder clients say</p><blockquote>“She is the Notion Queen in helping women go from scattered and overwhelmed to clear, organised and functioning, often in what feels like seconds! ... Jaky doesn't just create systems; she creates clarity, calm and a space where women feel genuinely supported.”</blockquote><cite><b>Jo Mac</b></cite></div></aside>
 
 <section class="band stats" id="glance">
 <div class="wrap">
@@ -183,6 +196,8 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </div>
 </section>
+
+<aside class="pq "><div class="wrap"><p class="lbl">What my female founder clients say</p><blockquote>“This wasn’t just a matter of connecting what I already had. The build has made me look at my business, my thinking and the way I work with a level of clarity I wasn’t expecting. ... While my Izzy is getting built, I feel like the version of me ready to hold her is getting built too. ... I say hey Izzy in the morning and she brings me everything that needs me that day.”</blockquote><cite><b>Ismahen Oukhai</b>, on Building Your Luma <i>(Izzy is her Luma)</i></cite></div></aside>
 
 <section class="band months" id="months">
 <div class="wrap">
@@ -217,10 +232,12 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </section>
 
+<aside class="pq "><div class="wrap"><p class="lbl">What my female founder clients say</p><blockquote>“Superstar our favorite Notion Nerd! Thank you!”</blockquote><cite><b>Lynsey Wall</b></cite></div></aside>
+
 <section class="band" id="teaching">
 <div class="wrap">
 <div class="head"><p class="hello">Notion, in plain English</p><h2>Teaching <em>Notion</em></h2></div>
-<div class="luma" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div class="luma even">
 <div class="card duckc">
 <h3>The Notion Edit</h3>
 <p style="margin-top:16px">My monthly plain-English sift through Notion's releases, so my community and my whole email list hears what changed and what it means for their business, without the jargon. <b>It started in August</b> and every edition is a Notion page you can duplicate, with a prompt that helps your own Notion AI connect the updates to your projects 💡</p>
@@ -247,6 +264,8 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </section>
 
+<aside class="pq "><div class="wrap"><p class="lbl">What my female founder clients say</p><blockquote>“Gosh! I came for Notion. I thought let’s master this with someone who knows. 2 or 3 months max right? Well I am still here a year later. My full business evolved, Notion evolved and guess what I did too.”</blockquote><cite><b>Ismahen Oukhai</b></cite></div></aside>
+
 <section class="band soft" id="building">
 <div class="wrap">
 <div class="head"><p class="hello">Everything I teach, I use first</p><h2>Building with <em>Notion</em></h2></div>
@@ -262,6 +281,8 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </div>
 </section>
+
+<aside class="pq"><div class="wrap"><p class="lbl">What my female founder clients say</p><div class="g2"><figure><blockquote>“Wooooow as a Notion nerd (who's purchased notion templates before!) I'm obsessed with this 🤯 It's literally everything in one place. I can't believe the detail, everything is done for you.”</blockquote><cite><b>Kimberley Scott</b>, on the Focus &amp; Flow Framework</cite></figure><figure><blockquote>“I am a full on Notion convert with your amazing PP90 template! I have felt so much more productive and on track today 🙌”</blockquote><cite><b>Suzanne Hughes</b>, on the planner that became the Focus &amp; Flow Framework</cite></figure></div></div></aside>
 
 <section class="band" id="writing">
 <div class="wrap">
@@ -281,18 +302,14 @@ footer a{color:var(--brown);text-decoration:none}
 </div>
 </section>
 
-<section class="band quotes" id="words">
-<div class="wrap">
-<div class="head"><p class="hello">Word for word</p><h2>In their <em>words</em></h2>
-<p class="lead">What founders say about using Notion <i>(and building their AI)</i> with me.</p></div>
-<div class="g2" id="quotes"></div>
-</div>
-</section>
-
 <section class="band close">
 <div class="wrap">
 <h2>Here's to <em>2027</em></h2>
-<p>Thank you for a year of listening, building and for a programme that makes all of this possible.</p>
+<p>2027 is my year of being seen 🙋🏻‍♀️ My podcast starts in January, next to my weekly blog and my posts on LinkedIn and Instagram, while The Notion Edit keeps translating Notion's releases for my community.</p>
+<p>I'm planning for Building Your Luma to open as a group edition in spring, a live 90-day round where female founders build their own AI thinking partner in Notion. And everything my members and I bump into along the way keeps finding its way back to you in the Ambassador Slack (consider yourselves warned 😉)</p>
+<p>Thank you for a year of listening and building with us, and for a programme that makes all of this possible.</p>
+<p>And if you'd like to see where it all lives, my Notion version is right here too 🩵</p>
+<a class="pill" href="https://jakoliensok.notion.site/jacky-s-2026-notion-wrapped">Open my Notion version</a>
 <p class="sign">xo Jakolien</p>
 </div>
 </section>
@@ -324,12 +341,10 @@ const P=$('posts'),step=()=>P.querySelector('figure').offsetWidth+22;
 $('prev').addEventListener('click',()=>P.scrollBy({left:-step(),behavior:'smooth'}));
 $('next').addEventListener('click',()=>P.scrollBy({left:step(),behavior:'smooth'}));
 P.addEventListener('keydown',e=>{if(e.key==='ArrowRight')P.scrollBy({left:step()});if(e.key==='ArrowLeft')P.scrollBy({left:-step()})});
-const Q=[["“She is the Notion Queen in helping women go from scattered and overwhelmed to clear, organised and functioning, often in what feels like seconds! ... Jaky doesn't just create systems; she creates clarity, calm and a space where women feel genuinely supported.”","Jo Mac",""],["“Gosh! I came for Notion. I thought let’s master this with someone who knows. 2 or 3 months max right? Well I am still here a year later. My full business evolved, Notion evolved and guess what I did too.”","Ismahen Oukhai",""],["“This wasn’t just a matter of connecting what I already had. The build has made me look at my business, my thinking and the way I work with a level of clarity I wasn’t expecting. ... While my Izzy is getting built, I feel like the version of me ready to hold her is getting built too. ... I say hey Izzy in the morning and she brings me everything that needs me that day.”","Ismahen Oukhai",", on Building Your Luma <i>(Izzy is her Luma)</i>","l qbig"],["“Wooooow as a Notion nerd (who's purchased notion templates before!) I'm obsessed with this 🤯 It's literally everything in one place. I can't believe the detail, everything is done for you.”","Kimberley Scott",", on the Focus &amp; Flow Framework"],["“I am a full on Notion convert with your amazing PP90 template! I have felt so much more productive and on track today 🙌”","Suzanne Hughes",", on the planner that became the Focus &amp; Flow Framework"],["“Superstar our favorite Notion Nerd! Thank you!”","Lynsey Wall",""]];
-$('quotes').innerHTML=Q.map(([q,n,s,c])=>`<figure class="q ${c||''}" style="margin:0"><blockquote>${q}</blockquote><cite><b>${n}</b>${s}</cite></figure>`).join('');
 document.querySelectorAll('p,li,h3,blockquote,figcaption,cite,.blog a,.layers .card').forEach(el=>{
-if(el.textContent.trim().split(/\s+/).length<7)return;
+const wc=el.textContent.trim().split(/\s+/).length;if(wc<4)return;
 const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let n;while((n=w.nextNode()))ns.push(n);
-let left=3,seen=false;
+let left=wc<7?2:3,seen=false;
 for(let i=ns.length-1;i>=0&&left>0;i--){let t=ns[i].nodeValue,a=t.split('');for(let j=a.length-1;j>=0&&left>0;j--){if(/\s/.test(a[j])){if(seen){a[j]='\u00a0';left--;seen=false}}else seen=true}ns[i].nodeValue=a.join('')}
 });
 }
